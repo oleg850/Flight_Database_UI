@@ -1,0 +1,132 @@
+<div class="container">
+    <h2>Add New Flight</h2>
+    <form #addFlightForm="ngForm" (ngSubmit)="addFlight()">
+      <div class="card mb-4">
+        <div class="card-header">
+          Flight Details
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="departLocation" class="form-label">Departure Location*</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="departLocation" 
+              name="departLocation" 
+              required 
+              [(ngModel)]="departLocation" 
+              #departLoc="ngModel">
+            <div *ngIf="departLoc.invalid && (departLoc.dirty || departLoc.touched)" class="text-danger">
+              Departure location is required
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="destination" class="form-label">Destination*</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="destination" 
+              name="destination" 
+              required 
+              [(ngModel)]="destination" 
+              #dest="ngModel">
+            <div *ngIf="dest.invalid && (dest.dirty || dest.touched)" class="text-danger">
+              Destination is required
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="price" class="form-label">Price ($)*</label>
+            <input 
+              type="number" 
+              class="form-control" 
+              id="price" 
+              name="price" 
+              required 
+              min="0.01" 
+              step="0.01" 
+              [(ngModel)]="price" 
+              #priceField="ngModel">
+            <div *ngIf="priceField.invalid && (priceField.dirty || priceField.touched)" class="text-danger">
+              <div *ngIf="priceField.errors?.['required']">Price is required</div>
+              <div *ngIf="priceField.errors?.['min']">Price must be at least $0.01</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card mb-4">
+        <div class="card-header">
+          Pilot Information
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="pilotName" class="form-label">Pilot Name*</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="pilotName" 
+              name="pilotName" 
+              required 
+              [(ngModel)]="pilotName" 
+              #pName="ngModel">
+            <div *ngIf="pName.invalid && (pName.dirty || pName.touched)" class="text-danger">
+              Pilot name is required
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="pilotAge" class="form-label">Pilot Age*</label>
+            <input 
+              type="number" 
+              class="form-control" 
+              id="pilotAge" 
+              name="pilotAge" 
+              required 
+              min="18" 
+              max="65" 
+              [(ngModel)]="pilotAge" 
+              #pAge="ngModel">
+            <div *ngIf="pAge.invalid && (pAge.dirty || pAge.touched)" class="text-danger">
+              <div *ngIf="pAge.errors?.['required']">Age is required</div>
+              <div *ngIf="pAge.errors?.['min']">Age must be at least 18</div>
+              <div *ngIf="pAge.errors?.['max']">Age must be at most 65</div>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="pilotNumOfFlights" class="form-label">Number of Flights*</label>
+            <input 
+              type="number" 
+              class="form-control" 
+              id="pilotNumOfFlights" 
+              name="pilotNumOfFlights" 
+              required 
+              min="0" 
+              [(ngModel)]="pilotNumOfFlights" 
+              #pFlights="ngModel">
+            <div *ngIf="pFlights.invalid && (pFlights.dirty || pFlights.touched)" class="text-danger">
+              <div *ngIf="pFlights.errors?.['required']">Number of flights is required</div>
+              <div *ngIf="pFlights.errors?.['min']">Number must be 0 or higher</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="d-flex gap-2">
+        <button 
+          type="submit" 
+          class="btn btn-primary" 
+          [disabled]="addFlightForm.invalid">
+          Add Flight
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-secondary" 
+          (click)="resetForm()">
+          Reset Form
+        </button>
+      </div>
+    </form>
+  </div>

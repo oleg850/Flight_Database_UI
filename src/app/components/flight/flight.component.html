@@ -1,0 +1,69 @@
+<h1>All Available Flights</h1>
+<section class="row">
+    <section class="col-lg-6">
+        <ul class="list-group">
+            <li *ngFor="let flight of FLIGHTS" class="list-group-item">
+                <h5>Flight Information:</h5>
+                <h6>From: {{ flight.departLocation }}</h6>
+                <h6>To: {{ flight.destination }}</h6>
+                <h6>${{ flight.price }}</h6>
+                <div class="pilot-info">
+                    <h5>Pilot Information:</h5>
+                    <h6>Name: {{ flight.pilot.name }}</h6>
+                    <h6>Age: {{ flight.pilot.age }}</h6>
+                    <h6>Experience: {{ flight.pilot.numOfFlights }} flights</h6>
+                </div>
+                <button class="btn btn-sm btn-info" (click)="selectFlight(flight)">Select Flight</button>
+            </li>
+        </ul>
+    </section>
+    <section class="col-lg-6">
+        <div *ngIf="!_id" class="alert alert-info">
+            Select a flight from the list to edit
+        </div>
+        <div *ngIf="_id">
+            <h3>Edit Flight</h3>
+            <fieldset>
+                <label for="departLocation">Depart Location: </label> 
+                <input required id="departLocation" [(ngModel)]="departLocation" class="form-control" />
+            </fieldset>
+            <fieldset>
+                <label for="destination">Destination: </label>
+                <input required id="destination" [(ngModel)]="destination" class="form-control" />
+            </fieldset>
+            <fieldset>
+                <label for="price">Price: </label>
+                <input required id="price" type="number" min="0.01" step="0.01" [(ngModel)]="price" class="form-control" />
+            </fieldset>
+            
+            <h4>Pilot Information</h4>
+            <fieldset>
+                <label for="pilotName">Pilot Name: </label>
+                <input required id="pilotName" [(ngModel)]="pilotName" class="form-control" />
+            </fieldset>
+            <fieldset>
+                <label for="pilotAge">Pilot Age: </label>
+                <input required id="pilotAge" name="pilotAge" type="number" min="18" max="65" [(ngModel)]="pilotAge" class="form-control" #pAge="ngModel" />
+                <div *ngIf="pAge.invalid && (pAge.dirty || pAge.touched)" class="text-danger">
+                    <div *ngIf="pAge.errors?.['required']">Age is required</div>
+                    <div *ngIf="pAge.errors?.['min']">Age must be at least 18</div>
+                    <div *ngIf="pAge.errors?.['max']">Age must be at most 65</div>
+                </div>
+            </fieldset>
+            <fieldset>
+                <label for="pilotNumOfFlights">Number of Flights: </label>
+                <input required id="pilotNumOfFlights" name="pilotNumOfFlights" type="number" min="0" [(ngModel)]="pilotNumOfFlights" class="form-control" #pFlights="ngModel" />
+                <div *ngIf="pFlights.invalid && (pFlights.dirty || pFlights.touched)" class="text-danger">
+                    <div *ngIf="pFlights.errors?.['required']">Number of flights is required</div>
+                    <div *ngIf="pFlights.errors?.['min']">Number must be 0 or higher</div>
+                </div>
+            </fieldset>
+            
+            <div class="mt-3">
+                <button class="btn btn-success me-2" (click)="updateFlight()">Update Flight</button>
+                <button class="btn btn-danger me-2" (click)="deleteFlight(_id)">Delete Flight</button>
+                <button class="btn btn-secondary" (click)="resetForm()">Cancel</button>
+            </div>
+        </div>
+    </section>
+</section>

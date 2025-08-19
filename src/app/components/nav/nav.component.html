@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand-lg" data-bs-theme="dark" style="background: linear-gradient(to right, blue, orange); border-bottom: 2px solid #ffffff; padding: 0.5rem 1rem;">
+    <div class="container-fluid">
+        <a class="navbar-brand" routerLink="/home" style="color: #ffffff; font-weight: bold; font-size: 1.5rem;">Flights</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+                <a class="nav-link" routerLink="/home" style="color: #e0e0e0; font-size: 1.1rem; margin-right: 1rem;">Home</a>
+                
+                <!-- Only show if user is logged in -->
+                <ng-container *ngIf="isLoggedIn">
+                    <a class="nav-link" routerLink="/flight" style="color: #e0e0e0; font-size: 1.1rem; margin-right: 1rem;">Flights</a>
+                    <a class="nav-link" routerLink="/addFlight" style="color: #e0e0e0; font-size: 1.1rem; margin-right: 1rem;">Add Flight</a>
+                </ng-container>
+                
+                <!-- Authentication links -->
+                <ng-container *ngIf="!isLoggedIn">
+                    <a class="nav-link" routerLink="/login" style="color: #e0e0e0; font-size: 1.1rem; margin-right: 1rem;">Login</a>
+                    <a class="nav-link" routerLink="/register" style="color: #e0e0e0; font-size: 1.1rem; margin-right: 1rem;">Register</a>
+                </ng-container>
+                
+                <!-- User info and logout -->
+                <ng-container *ngIf="isLoggedIn">
+                    <span class="nav-link" style="color: #e0e0e0; font-size: 1.1rem; margin-right: 1rem;">Welcome, {{ currentUser }}</span>
+                    <a class="nav-link" routerLink="/logout" style="color: #e0e0e0; font-size: 1.1rem; margin-right: 1rem;">Logout</a>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,49 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h3>Login</h3>
+        </div>
+        <div class="card-body">
+          <div [ngClass]="messageClass">{{message}}</div>
+          
+          <section *ngIf="!loginOk">
+            <fieldset class="mb-3">
+              <label for="username" class="form-label">Username:</label>
+              <input type="text" id="username" class="form-control" [(ngModel)]="username" required />
+            </fieldset>
+
+            <fieldset class="mb-3">
+              <label for="password" class="form-label">Password:</label>
+              <input type="password" id="password" class="form-control" [(ngModel)]="password" required />
+            </fieldset>
+
+            <div class="d-grid">
+              <button class="btn btn-primary" (click)="login()">
+                Login
+              </button>
+            </div>
+            
+            <div class="mt-3 text-center">
+              <p>Don't have an account? <a routerLink="/register">Register here</a></p>
+            </div>
+          </section>
+
+          <section *ngIf="loginOk">
+            <h5>Verification Code</h5>
+            <fieldset class="mb-3">
+              <label for="code" class="form-label">Code:</label>
+              <input type="text" id="code" class="form-control" [(ngModel)]="verificationCode" />
+            </fieldset>
+            <div class="d-grid">
+              <button class="btn btn-primary" (click)="verifyCode()">
+                Validate
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
